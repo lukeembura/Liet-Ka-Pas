@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Liet Ka Pas Community Development</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <img src="{{ url_for('static', filename='images/banner.jpg') }}" alt="Banner" class="banner">
+    <h1>Liet Ka Pas Community Development</h1>
+    {% if session.get('name') %}
+        <p>Welcome, {{ session['name'] }} | <a href="{{ url_for('logout') }}">Logout</a></p>
+    {% else %}
+        <p><a href="{{ url_for('signup') }}">Sign Up</a> | <a href="{{ url_for('login') }}">Login</a></p>
+    {% endif %}
+</header>
+
+<div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flash-messages">
+          {% for category, message in messages %}
+            <li class="{{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <div class="section">
+        <h2>Education Funding & Development</h2>
+        <p>We provide scholarships, school infrastructure, and teacher support to empower youth.</p>
+    </div>
+
+    <div class="section">
+        <h2>Community Projects</h2>
+        <p>Clean water, women empowerment, health care, and sustainable farming for local growth.</p>
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 Liet Ka Pas Community Development
+</footer>
+
+</body>
+</html>
